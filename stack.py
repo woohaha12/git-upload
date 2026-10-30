@@ -19,3 +19,4 @@ def evaluate_postfix(exp): #exp라는 배열을 받아서 후위표기식 계산
 
 exp = input("후위표기식 입력: ")
 print("계산 결과: ", evaluate_postfix(exp)) #결과 출력
+
