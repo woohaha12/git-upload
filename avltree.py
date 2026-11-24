@@ -68,7 +68,7 @@ class AVLTree(ABCTree):
         self._count += 1
         return Node(key, value)
 
-    def insert(self, key, value):
+def insert(self, key, value):
         """T.insert(key, value) <==> T[key] = value, insert key, value into tree."""
         if self._root is None:
             self._root = self._new_node(key, value)
@@ -129,7 +129,7 @@ class AVLTree(ABCTree):
                 top_node.balance = max(left_height, right_height) + 1
                 top -= 1
 
-    def remove(self, key):
+def remove(self, key):
         """T.remove(key) <==> del T[key], remove item <key> from tree."""
         if self._root is None:
             raise KeyError(str(key))
