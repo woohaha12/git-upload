@@ -6,7 +6,7 @@ def greedy_change(amount, denominations):
         if count:
             counts[coin] = count
         amount %= coin
- 
+
     return counts, amount
 
 
