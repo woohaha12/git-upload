@@ -1,18 +1,3 @@
-"""10장: 동적 계획. 출처: Algorithm-10-DynamicProgramming(1).pdf.
-
-Python 코드는 강의 흐름을 유지하고 의사코드는 Python으로 옮겼습니다.
-9장 복습(p.8), 실습 구현, 역추적 보완과 실행부는 주석으로 구분합니다.
-외부 패키지가 필요 없습니다. 각 함수의 인덱스 기준을 확인하세요.
-"""
-
-# %% 피보나치: p.8의 9장 복습 코드도 포함
-def Fibonacci_recursive(n):
-    if n == 0:
-        return 0
-    if n == 1 or n == 2:
-        return 1
-    return Fibonacci_recursive(n - 1) + Fibonacci_recursive(n - 2)
-
 
 def matrix_Multiply(A, B):
     # p.8에서 생략된 보조 함수. NumPy 대신 Python으로 행렬 곱 계산.
