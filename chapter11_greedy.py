@@ -1,11 +1,4 @@
-"""11장: 탐욕 알고리즘. 출처: Algorithm-11-Greedy.pdf.
 
-이 자료는 완성된 Python 코드보다 의사코드·점화식·설명이 중심입니다.
-아래는 이를 Python으로 옮긴 구현이며, 추가한 부분은 주석에 표시합니다.
-표준 라이브러리만 사용합니다.
-"""
-
-# %% 거스름돈: Greedy — p.7~9의 설명을 구현
 def greedy_change(amount, denominations):
     counts = {}
     for coin in sorted(denominations, reverse=True):
@@ -13,14 +6,13 @@ def greedy_change(amount, denominations):
         if count:
             counts[coin] = count
         amount %= coin
-    # 남은 금액도 반환. 0이 아니면 이 선택으로 정확히 거슬러주지 못함.
+ 
     return counts, amount
 
 
-# %% 거스름돈: DP — p.10 점화식을 구현
+
 def minimum_coins(amount, coins=(2, 5)):
-    # -1은 불가능을 뜻하므로 min(-1, ...)로 직접 계산하면 안 됩니다.
-    # 계산 중에는 inf를 사용하고 결과를 -1로 바꾸도록 보완했습니다.
+    
     dp = [float("inf")] * (amount + 1)
     dp[0] = 0
     for n in range(1, amount + 1):
@@ -31,7 +23,6 @@ def minimum_coins(amount, coins=(2, 5)):
     return table[amount], table
 
 
-# %% Fractional Knapsack — p.11~14의 설명을 구현
 def fractional_knapsack(weights, benefits, capacity):
     order = sorted(range(len(weights)),
                    key=lambda i: benefits[i] / weights[i], reverse=True)
@@ -43,13 +34,13 @@ def fractional_knapsack(weights, benefits, capacity):
         take_weight = min(weights[i], capacity)
         fraction = take_weight / weights[i]
         total += benefits[i] * fraction
-        # 물건 번호는 1부터 시작. fraction=1이면 전체를 넣습니다.
+
         selected.append((i + 1, fraction))
         capacity -= take_weight
     return total, selected
 
 
-# %% 0/1 Knapsack: Brute force — p.17 접근법을 구현한 보완 코드
+
 def knapsack_bruteforce(weights, benefits, capacity):
     best = 0
     selected = []
@@ -68,7 +59,7 @@ def knapsack_bruteforce(weights, benefits, capacity):
     return best, selected
 
 
-# %% 0/1 Knapsack: DP — p.26 의사코드를 Python으로 변환
+
 def knapsack_01(weights, benefits, W):
     n = len(weights)
     B = [[0] * (W + 1) for _ in range(n + 1)]
@@ -85,7 +76,7 @@ def knapsack_01(weights, benefits, W):
             else:
                 B[i][w] = B[i - 1][w]
 
-    # p.35 설명을 Python으로 구현: 선택된 물건을 역추적합니다.
+    
     selected = []
     w = W
     for i in range(n, 0, -1):
@@ -96,8 +87,7 @@ def knapsack_01(weights, benefits, W):
     return B[n][W], selected, B
 
 
-# %% Huffman coding — p.36~49 설명을 구현한 보완 코드
-# leaf는 문자(str), 내부 노드는 (왼쪽 자식, 오른쪽 자식) 튜플입니다.
+
 def build_huffman(text):
     from collections import Counter
     import heapq
@@ -105,7 +95,7 @@ def build_huffman(text):
     heap = []
     serial = 0
     for char, frequency in sorted(Counter(text).items()):
-        # serial은 빈도가 같을 때 문자와 튜플을 비교하지 않게 합니다.
+        
         heapq.heappush(heap, (frequency, serial, char))
         serial += 1
     if not heap:
@@ -159,7 +149,6 @@ def huffman_decode(bits, root):
     return "".join(result)
 
 
-# %% 실행 예제 — 추가한 실행부
 if __name__ == "__main__":
     print("11장: 탐욕 알고리즘")
     print("800원 Greedy:", greedy_change(800, [500, 100, 50, 10]))
@@ -182,5 +171,4 @@ if __name__ == "__main__":
     print("허프만 코드:", codes)
     print("인코딩:", bits, f"({len(bits)} bits)")
     print("디코딩:", huffman_decode(bits, root))
-    # 동률 처리와 좌우 배치에 따라 강의와 비트열이 달라도 정답입니다.
-    # 15 bits는 데이터 비트 수이며 코드표/트리 저장 비용은 제외합니다.
+
