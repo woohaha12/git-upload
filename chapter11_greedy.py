@@ -1,4 +1,3 @@
-
 def greedy_change(amount, denominations):
     counts = {}
     for coin in sorted(denominations, reverse=True):
@@ -8,8 +7,6 @@ def greedy_change(amount, denominations):
         amount %= coin
 
     return counts, amount
-
-
 
 def minimum_coins(amount, coins=(2, 5)):
     
@@ -63,7 +60,7 @@ def knapsack_bruteforce(weights, benefits, capacity):
 def knapsack_01(weights, benefits, W):
     n = len(weights)
     B = [[0] * (W + 1) for _ in range(n + 1)]
-    # 위 초기화로 B[0][w]=0, B[i][0]=0을 한 번에 처리합니다.
+    
     for i in range(1, n + 1):
         wi = weights[i - 1]
         bi = benefits[i - 1]
